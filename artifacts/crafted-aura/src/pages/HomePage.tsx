@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { ArrowRight, Hand, Shield, Clock, Leaf, CreditCard } from "lucide-react";
 import { useGetProductCategories } from "@workspace/api-client-react";
 
-const HERO_IMAGE = "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=90&fit=crop&crop=center";
+const HERO_BG = "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1600&q=90";
 
 const whyUs = [
   {
@@ -82,122 +82,97 @@ export default function HomePage() {
     <div className="min-h-screen overflow-x-hidden">
 
       {/* ── SECTION 1 · HERO ── */}
-      <section className="relative bg-[#DDE6D0] overflow-hidden" style={{ height: "100vh", minHeight: "640px" }}>
-        {/* Subtle texture overlay */}
-        <div
-          className="absolute inset-0 opacity-[0.025] pointer-events-none"
-          style={{
-            backgroundImage:
-              "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232C2416' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
-          }}
+      <section
+        className="relative overflow-hidden flex items-center"
+        style={{ height: "100vh", minHeight: "600px" }}
+      >
+        {/* Full-bleed background image — visible on ALL screen sizes */}
+        <img
+          src={HERO_BG}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+          loading="eager"
         />
 
-        <div className="relative z-10 h-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 flex items-center">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-20 items-center w-full py-16 lg:py-0">
+        {/* Olive-green brand overlay — keeps the light green palette */}
+        <div className="absolute inset-0 bg-[#DDE6D0]/72" />
 
-            {/* LEFT — Copy */}
-            <div className="fade-in flex flex-col justify-center">
-              <p
-                className="font-sans text-[10px] font-semibold tracking-[0.35em] uppercase text-[#8B6914] mb-6"
+        {/* Left-side depth gradient so text reads clearly */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#2C2416]/30 via-transparent to-transparent" />
+
+        {/* Bottom fade into next section */}
+        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#DDE6D0] to-transparent" />
+
+        {/* Content */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 py-20">
+          <div className="max-w-2xl fade-in">
+
+            <p className="font-sans text-[10px] font-semibold tracking-[0.38em] uppercase text-[#8B6914] mb-5">
+              Handcrafted with Care
+            </p>
+
+            <h1
+              className="font-serif font-bold text-[#2C2416] leading-[1.04] mb-4"
+              style={{ fontSize: "clamp(2.8rem, 7vw, 5.5rem)" }}
+            >
+              Crafted with<br />Care.
+            </h1>
+
+            <h2
+              className="font-serif text-[#8B6914] leading-tight mb-7"
+              style={{ fontSize: "clamp(1.6rem, 4vw, 3.5rem)", fontStyle: "italic", fontWeight: 400 }}
+            >
+              Made for Elegance.
+            </h2>
+
+            <p
+              className="font-sans text-[#4A3B26] leading-[1.8] mb-10 max-w-[480px]"
+              style={{ fontSize: "clamp(0.875rem, 1.3vw, 1rem)" }}
+            >
+              Handcrafted furniture and décor that bring timeless beauty to your home — every joint, every grain, every curve considered.
+            </p>
+
+            {/* CTAs — kept on all screen sizes */}
+            <div className="flex flex-wrap gap-4">
+              <Link
+                href="/furniture"
+                className="group inline-flex items-center gap-3 bg-[#2C2416] text-[#F5F0E8] font-sans font-semibold px-7 py-4 rounded-2xl hover:bg-[#8B6914] transition-all duration-300 active:scale-[0.97] shadow-xl"
+                style={{ fontSize: "0.875rem", letterSpacing: "0.02em" }}
               >
-                Handcrafted with Care
-              </p>
+                Explore Furniture
+                <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
 
-              <h1
-                className="font-serif font-bold text-[#2C2416] leading-[1.05] mb-4"
-                style={{ fontSize: "clamp(3rem, 6vw, 5.5rem)" }}
+              <Link
+                href="/decor"
+                className="group inline-flex items-center gap-3 border-2 border-[#2C2416]/50 bg-[#F5F0E8]/50 backdrop-blur-sm text-[#2C2416] font-sans font-semibold px-7 py-4 rounded-2xl hover:bg-[#2C2416] hover:text-[#F5F0E8] hover:border-[#2C2416] transition-all duration-300 active:scale-[0.97]"
+                style={{ fontSize: "0.875rem", letterSpacing: "0.02em" }}
               >
-                Crafted with<br />Care.
-              </h1>
-
-              <h2
-                className="font-serif text-[#8B6914] leading-tight mb-8"
-                style={{
-                  fontSize: "clamp(2rem, 4.5vw, 4rem)",
-                  fontStyle: "italic",
-                  fontWeight: 400,
-                }}
-              >
-                Made for Elegance.
-              </h2>
-
-              <p className="font-sans text-[#5C4A2E] leading-[1.75] mb-12 max-w-[420px]"
-                style={{ fontSize: "clamp(0.9rem, 1.2vw, 1.05rem)" }}>
-                Handcrafted furniture and décor that bring timeless beauty to your home — every joint, every grain, every curve considered.
-              </p>
-
-              <div className="flex flex-wrap gap-4">
-                <Link
-                  href="/furniture"
-                  className="group inline-flex items-center gap-3 bg-[#2C2416] text-[#F5F0E8] font-sans font-medium px-8 py-4 rounded-2xl hover:bg-primary transition-all duration-300 active:scale-[0.97] shadow-lg hover:shadow-xl"
-                  style={{ fontSize: "0.875rem", letterSpacing: "0.03em" }}
-                >
-                  Explore Furniture
-                  <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
-
-                <Link
-                  href="/decor"
-                  className="group inline-flex items-center gap-3 border border-[#2C2416]/30 bg-[#F5F0E8]/60 text-[#2C2416] font-sans font-medium px-8 py-4 rounded-2xl hover:bg-[#2C2416] hover:text-[#F5F0E8] hover:border-[#2C2416] transition-all duration-300 active:scale-[0.97]"
-                  style={{ fontSize: "0.875rem", letterSpacing: "0.03em" }}
-                >
-                  Explore Decor
-                  <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
-              </div>
-
-              {/* Trust micro-copy */}
-              <p className="font-sans text-xs text-[#6B5A3E]/70 mt-10 flex items-center gap-2">
-                <span className="w-6 h-px bg-[#8B6914]" />
-                Free delivery on orders above ₹5,000 · 30-day returns
-              </p>
+                Explore Decor
+                <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
             </div>
 
-            {/* RIGHT — Hero image */}
-            <div className="relative fade-in hidden lg:block" style={{ animationDelay: "0.15s" }}>
-              {/* Decorative ring */}
-              <div
-                className="absolute -inset-6 rounded-[2.5rem] border border-[#2C2416]/8"
-                style={{ transform: "rotate(1.5deg)" }}
-              />
+            {/* Trust bar */}
+            <p className="font-sans text-xs text-[#5C4A2E]/75 mt-9 flex items-center gap-2">
+              <span className="w-6 h-px bg-[#8B6914]" />
+              Free delivery on orders above ₹5,000 · 30-day returns
+            </p>
+          </div>
 
-              <div className="relative rounded-[2rem] overflow-hidden shadow-2xl"
-                style={{ boxShadow: "0 40px 80px rgba(44,36,22,0.22), 0 8px 24px rgba(44,36,22,0.10)" }}>
-                <img
-                  src={HERO_IMAGE}
-                  alt="Luxury handcrafted living room — CraftedAura"
-                  className="w-full object-cover"
-                  style={{ aspectRatio: "3/4", objectPosition: "center 40%" }}
-                  loading="eager"
-                />
-                {/* Subtle gradient overlay on image */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#2C2416]/10 via-transparent to-transparent" />
-              </div>
-
-              {/* Floating badge */}
-              <div
-                className="absolute -bottom-4 -left-4 bg-[#F5F0E8] rounded-2xl px-5 py-3.5 shadow-lg border border-[#DDE6D0] slide-in"
-                style={{ animationDelay: "0.5s" }}
-              >
-                <p className="font-sans text-[10px] text-[#6B5A3E] uppercase tracking-widest mb-0.5">Est. Quality</p>
-                <p className="font-serif text-sm font-bold text-[#2C2416]">Artisan Crafted</p>
-              </div>
-
-              {/* Floating rating badge */}
-              <div
-                className="absolute -top-3 -right-4 bg-[#2C2416] text-[#F5F0E8] rounded-2xl px-5 py-3.5 shadow-lg slide-in"
-                style={{ animationDelay: "0.65s" }}
-              >
-                <p className="font-sans text-[10px] uppercase tracking-widest text-[#8B6914] mb-0.5">Avg. Rating</p>
-                <p className="font-serif text-sm font-bold">4.8 ★ · 200+ Reviews</p>
-              </div>
+          {/* Floating badges — bottom-right, desktop only for neatness */}
+          <div className="hidden sm:flex flex-col gap-3 absolute bottom-16 right-6 lg:right-16 xl:right-20">
+            <div className="slide-in bg-[#F5F0E8]/90 backdrop-blur-sm border border-[#DDE6D0] rounded-2xl px-5 py-3.5 shadow-xl" style={{ animationDelay: "0.5s" }}>
+              <p className="font-sans text-[10px] text-[#6B5A3E] uppercase tracking-widest mb-0.5">Est. Quality</p>
+              <p className="font-serif text-sm font-bold text-[#2C2416]">Artisan Crafted</p>
             </div>
-
+            <div className="slide-in bg-[#2C2416]/90 backdrop-blur-sm text-[#F5F0E8] rounded-2xl px-5 py-3.5 shadow-xl" style={{ animationDelay: "0.65s" }}>
+              <p className="font-sans text-[10px] uppercase tracking-widest text-[#8B6914] mb-0.5">Avg. Rating</p>
+              <p className="font-serif text-sm font-bold">4.8 ★ · 200+ Reviews</p>
+            </div>
           </div>
         </div>
-
-        {/* Bottom fade */}
-        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#DDE6D0] to-transparent" />
       </section>
 
 
@@ -219,7 +194,7 @@ export default function HomePage() {
           </div>
 
           {/* Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px bg-[#DDE6D0]/60 rounded-2xl overflow-hidden border border-[#DDE6D0]">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-px bg-[#DDE6D0]/60 rounded-2xl overflow-hidden border border-[#DDE6D0]">
             {whyUs.map((item, i) => (
               <div
                 key={i}
