@@ -1,8 +1,8 @@
 import { Link } from "wouter";
-import { ArrowRight, Hand, Shield, Clock, Leaf, CreditCard } from "lucide-react";
+import { ArrowRight, Hand, Shield, Clock, Leaf, CreditCard, Star, Truck } from "lucide-react";
 import { useGetProductCategories } from "@workspace/api-client-react";
 
-const HERO_BG = "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1600&q=90";
+const HERO_BG = "https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=1600&q=90";
 
 const whyUs = [
   {
@@ -84,11 +84,11 @@ export default function HomePage() {
       {/* ── SECTION 1 · HERO ── */}
       <section
         className="relative overflow-hidden flex"
-        style={{ height: "80vh", minHeight: "560px" }}
+        style={{ height: "75vh", minHeight: "520px" }}
       >
-        {/* LEFT PANEL — clean olive bg, text never overlaps image */}
-        <div className="relative z-10 w-full lg:w-[52%] bg-[#DDE6D0] flex items-center flex-shrink-0">
-          <div className="w-full px-6 sm:px-10 lg:px-14 xl:px-20 py-14 lg:py-0 fade-in">
+        {/* LEFT PANEL — 40% clean olive, text never touches image */}
+        <div className="relative z-10 w-full lg:w-[40%] bg-[#DDE6D0] flex items-center flex-shrink-0">
+          <div className="w-full px-6 sm:px-10 lg:px-12 xl:px-16 py-12 lg:py-0 fade-in">
 
             <p className="font-sans text-[10px] font-semibold tracking-[0.38em] uppercase text-[#8B6914] mb-5">
               Handcrafted with Care
@@ -96,17 +96,16 @@ export default function HomePage() {
 
             <h1
               className="font-serif font-bold text-[#2C2416] leading-[1.04] mb-3"
-              style={{ fontSize: "clamp(2.6rem, 4.5vw, 4.5rem)" }}
+              style={{ fontSize: "clamp(2.4rem, 4vw, 4.5rem)" }}
             >
               Crafted with<br />Care.
             </h1>
 
-            {/* Elegant script subtitle */}
             <h2
-              className="text-[#8B6914] leading-tight mb-7"
+              className="text-[#8B6914] leading-tight mb-6"
               style={{
                 fontFamily: "'Dancing Script', cursive",
-                fontSize: "clamp(1.7rem, 3vw, 2.6rem)",
+                fontSize: "clamp(1.5rem, 2.6vw, 2.5rem)",
                 fontWeight: 700,
               }}
             >
@@ -115,13 +114,12 @@ export default function HomePage() {
 
             <p
               className="font-sans text-[#4A3B26] leading-[1.8] mb-8"
-              style={{ fontSize: "clamp(0.875rem, 1.15vw, 1rem)", maxWidth: "500px" }}
+              style={{ fontSize: "clamp(0.85rem, 1.1vw, 0.975rem)", maxWidth: "400px" }}
             >
               Handcrafted furniture and décor that bring timeless beauty to your home — every joint, every grain, every curve considered.
             </p>
 
-            {/* CTA buttons */}
-            <div className="flex flex-wrap gap-3 mb-8">
+            <div className="flex flex-wrap gap-3">
               <Link
                 href="/furniture"
                 className="group hero-btn-primary inline-flex items-center gap-2.5 font-sans font-semibold px-7 py-3.5 rounded-xl transition-all duration-300 active:scale-[0.97] shadow-md hover:shadow-lg text-[#F5F0E8]"
@@ -140,41 +138,55 @@ export default function HomePage() {
                 <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
-
-            {/* Stats bar — replaces floating badges */}
-            <div className="flex flex-wrap gap-x-5 gap-y-2.5 pt-6 border-t border-[#8B6914]/20">
-              {[
-                { icon: "⭐", label: "4.9 Rating" },
-                { icon: "🚚", label: "Free Shipping" },
-                { icon: "🌿", label: "Sustainable Materials" },
-                { icon: "🛡️", label: "Premium Craftsmanship" },
-              ].map(({ icon, label }) => (
-                <span key={label} className="inline-flex items-center gap-1.5 font-sans text-[11px] font-medium text-[#4A3B26]">
-                  <span className="text-sm leading-none">{icon}</span>
-                  {label}
-                </span>
-              ))}
-            </div>
           </div>
         </div>
 
-        {/* RIGHT PANEL — sharp furniture image, desktop only */}
-        <div className="hidden lg:block lg:w-[48%] relative flex-shrink-0 overflow-hidden">
+        {/* RIGHT PANEL — 60% vivid artisan room image, desktop only */}
+        <div className="hidden lg:flex lg:w-[60%] relative flex-shrink-0 overflow-hidden">
           <img
             src={HERO_BG}
-            alt="Luxury handcrafted living room — CraftedAura"
+            alt="Premium handcrafted furniture showroom — CraftedAura"
             className="absolute inset-0 w-full h-full object-cover object-center"
             loading="eager"
           />
-          {/* Only 15% olive tint — keeps image sharp and vivid */}
-          <div className="absolute inset-0" style={{ backgroundColor: "rgba(221,230,208,0.15)" }} />
-          {/* Feather left edge to blend with text panel */}
-          <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#DDE6D0] to-transparent" />
+          {/* Barely-there olive tint — only 12% so image stays sharp */}
+          <div className="absolute inset-0" style={{ backgroundColor: "rgba(221,230,208,0.12)" }} />
+          {/* Wider, softer fade from olive panel into image */}
+          <div className="absolute inset-y-0 left-0 w-28 bg-gradient-to-r from-[#DDE6D0] via-[#DDE6D0]/60 to-transparent" />
+          {/* Subtle bottom fade for section transition */}
+          <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#DDE6D0]/30 to-transparent" />
         </div>
 
-        {/* Mobile: subtle bottom fade */}
-        <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-[#DDE6D0]/50 to-transparent pointer-events-none" />
+        {/* Mobile bg — show image tinted behind full-width left panel */}
+        <div className="absolute inset-0 lg:hidden -z-10">
+          <img src={HERO_BG} className="w-full h-full object-cover" alt="" aria-hidden />
+          <div className="absolute inset-0 bg-[#DDE6D0]/85" />
+        </div>
       </section>
+
+      {/* ── STATS BAR — elevated cream card, sits between hero + Why Choose Us ── */}
+      <div className="relative z-10 bg-[#DDE6D0] pb-0">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 lg:px-12">
+          <div className="bg-[#F5F0E8] rounded-2xl shadow-xl grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x-0 lg:divide-x divide-[#DDE6D0]">
+            {[
+              { Icon: Star,   title: "4.9 Rating",              sub: "Trusted by 5000+ happy customers" },
+              { Icon: Truck,  title: "Free Shipping",           sub: "Free delivery on all orders above ₹5,000" },
+              { Icon: Leaf,   title: "Sustainable Materials",   sub: "Responsibly sourced wood and fabrics" },
+              { Icon: Shield, title: "Premium Craftsmanship",   sub: "Built to last for generations with care and precision" },
+            ].map(({ Icon, title, sub }) => (
+              <div key={title} className="flex items-start gap-4 px-6 py-5">
+                <div className="w-10 h-10 rounded-full bg-[#DDE6D0] flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <Icon size={16} className="text-[#8B6914]" />
+                </div>
+                <div>
+                  <p className="font-serif text-sm font-semibold text-[#2C2416] mb-0.5">{title}</p>
+                  <p className="font-sans text-[11px] text-[#6B5A3E] leading-relaxed">{sub}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
 
 
       {/* ── SECTION 2 · WHY CHOOSE US ── */}
