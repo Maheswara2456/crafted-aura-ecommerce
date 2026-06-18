@@ -84,10 +84,13 @@ export default function HomePage() {
       {/* ── SECTION 1 · HERO ── */}
       <section
         className="relative overflow-hidden flex"
-        style={{ height: "74vh", minHeight: "520px" }}
+        style={{ height: "84vh", minHeight: "560px" }}
       >
-        {/* LEFT PANEL — 40% warm ivory, matches room wall tone */}
-        <div className="relative z-10 w-full lg:w-[40%] flex items-center flex-shrink-0" style={{ backgroundColor: "#EDE9DF" }}>
+        {/* LEFT PANEL — 40% warm ivory cream, matches room wall tone exactly */}
+        <div
+          className="relative z-10 w-full lg:w-[40%] flex items-center flex-shrink-0"
+          style={{ backgroundColor: "#EDE9DF" }}
+        >
           <div className="w-full px-6 sm:px-10 lg:px-10 xl:px-14 py-12 lg:py-0 fade-in">
 
             <p className="font-sans text-[10px] font-semibold tracking-[0.38em] uppercase text-[#8B6914] mb-5">
@@ -142,70 +145,87 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* RIGHT PANEL — 60% vivid artisan room, seamless blend into ivory panel */}
+        {/* RIGHT PANEL — 60% artisan room, full height, show more floor */}
         <div className="hidden lg:flex lg:w-[60%] relative flex-shrink-0 overflow-hidden">
           <img
             src={HERO_BG}
             alt="Premium handcrafted furniture showroom — CraftedAura"
-            className="absolute inset-0 w-full h-full object-cover object-center"
+            className="absolute inset-0 w-full h-full object-cover"
+            style={{ objectPosition: "center 25%" }}
             loading="eager"
           />
-          {/* No tint — let the warm natural photo breathe */}
-          {/* Seamless fade from ivory panel into the room photo */}
+          {/* Wide, very soft feather — panel color bleeds into the photo wall */}
           <div
-            className="absolute inset-y-0 left-0 w-36"
-            style={{ background: "linear-gradient(to right, #EDE9DF 0%, rgba(237,233,223,0.55) 50%, transparent 100%)" }}
+            className="absolute inset-y-0 left-0"
+            style={{
+              width: "45%",
+              background: "linear-gradient(to right, #EDE9DF 0%, rgba(237,233,223,0.7) 30%, rgba(237,233,223,0.3) 65%, transparent 100%)",
+            }}
           />
-          {/* Subtle bottom fade into trust bar */}
+          {/* Stronger bottom fade so floating trust bar sits cleanly over image */}
           <div
-            className="absolute bottom-0 left-0 right-0 h-12"
-            style={{ background: "linear-gradient(to top, rgba(237,233,223,0.25), transparent)" }}
+            className="absolute bottom-0 left-0 right-0"
+            style={{
+              height: "30%",
+              background: "linear-gradient(to top, rgba(237,233,223,0.55) 0%, rgba(237,233,223,0.2) 50%, transparent 100%)",
+            }}
           />
         </div>
 
-        {/* Mobile bg — room image softly behind ivory panel */}
+        {/* Mobile bg — room image softly behind full-width ivory panel */}
         <div className="absolute inset-0 lg:hidden -z-10">
-          <img src={HERO_BG} className="w-full h-full object-cover" alt="" aria-hidden />
+          <img src={HERO_BG} className="w-full h-full object-cover" style={{ objectPosition: "center 25%" }} alt="" aria-hidden />
           <div className="absolute inset-0" style={{ backgroundColor: "rgba(237,233,223,0.88)" }} />
+        </div>
+
+        {/* ── FLOATING TRUST BAR — overlaps hero bottom, luxury card effect ── */}
+        <div
+          className="absolute bottom-0 left-0 right-0 z-20 px-4 sm:px-8 lg:px-10"
+          style={{ transform: "translateY(50%)" }}
+        >
+          <div className="max-w-5xl mx-auto">
+            <div
+              className="grid grid-cols-2 lg:grid-cols-4 rounded-2xl overflow-hidden"
+              style={{
+                backgroundColor: "rgba(250,250,247,0.97)",
+                backdropFilter: "blur(12px)",
+                WebkitBackdropFilter: "blur(12px)",
+                boxShadow: "0 8px 32px rgba(44,36,22,0.10), 0 2px 8px rgba(44,36,22,0.06), inset 0 0 0 1px rgba(255,255,255,0.7)",
+              }}
+            >
+              {[
+                { Icon: Star,   title: "4.9 Rating",              sub: "Trusted by 5000+ happy customers" },
+                { Icon: Truck,  title: "Free Shipping",           sub: "Free delivery on all orders above ₹5,000" },
+                { Icon: Leaf,   title: "Sustainable Materials",   sub: "Responsibly sourced wood and fabrics" },
+                { Icon: Shield, title: "Premium Craftsmanship",   sub: "Built to last for generations with care and precision" },
+              ].map(({ Icon, title, sub }, i) => (
+                <div
+                  key={title}
+                  className="flex items-start gap-3.5 px-5 py-5"
+                  style={{
+                    borderRight: i < 3 ? "1px solid rgba(44,36,22,0.07)" : undefined,
+                    borderBottom: i < 2 ? "1px solid rgba(44,36,22,0.07)" : undefined,
+                  }}
+                >
+                  <div
+                    className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
+                    style={{ backgroundColor: "rgba(237,233,223,0.8)" }}
+                  >
+                    <Icon size={15} className="text-[#8B6914]" />
+                  </div>
+                  <div>
+                    <p className="font-serif text-[13px] font-semibold text-[#2C2416] mb-0.5">{title}</p>
+                    <p className="font-sans text-[11px] leading-relaxed" style={{ color: "#7A6A52" }}>{sub}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ── TRUST BAR — clean luxury card between hero and Why Choose Us ── */}
-      <div className="relative z-10 py-6 px-4 sm:px-8 lg:px-12" style={{ backgroundColor: "#EDE9DF" }}>
-        <div className="max-w-5xl mx-auto">
-          <div
-            className="grid grid-cols-2 lg:grid-cols-4 rounded-2xl overflow-hidden"
-            style={{ backgroundColor: "#FAFAF7", boxShadow: "0 2px 16px rgba(44,36,22,0.07), 0 1px 3px rgba(44,36,22,0.04)" }}
-          >
-            {[
-              { Icon: Star,   title: "4.9 Rating",              sub: "Trusted by 5000+ happy customers" },
-              { Icon: Truck,  title: "Free Shipping",           sub: "Free delivery on all orders above ₹5,000" },
-              { Icon: Leaf,   title: "Sustainable Materials",   sub: "Responsibly sourced wood and fabrics" },
-              { Icon: Shield, title: "Premium Craftsmanship",   sub: "Built to last for generations with care and precision" },
-            ].map(({ Icon, title, sub }, i) => (
-              <div
-                key={title}
-                className="flex items-start gap-3.5 px-6 py-5"
-                style={{
-                  borderRight: i < 3 ? "1px solid rgba(44,36,22,0.06)" : undefined,
-                  borderBottom: i < 2 ? "1px solid rgba(44,36,22,0.06)" : undefined,
-                }}
-              >
-                <div
-                  className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
-                  style={{ backgroundColor: "#EDE9DF" }}
-                >
-                  <Icon size={15} className="text-[#8B6914]" />
-                </div>
-                <div>
-                  <p className="font-serif text-[13px] font-semibold text-[#2C2416] mb-0.5">{title}</p>
-                  <p className="font-sans text-[11px] leading-relaxed" style={{ color: "#7A6A52" }}>{sub}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      {/* Spacer so Why Choose Us doesn't sit behind the floating trust bar */}
+      <div style={{ height: "60px", backgroundColor: "#EDE9DF" }} />
 
 
       {/* ── SECTION 2 · WHY CHOOSE US ── */}
