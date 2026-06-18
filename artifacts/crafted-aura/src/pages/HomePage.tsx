@@ -83,114 +83,118 @@ export default function HomePage() {
 
       {/* ── SECTION 1 · HERO ── */}
       <section
-        className="relative overflow-hidden flex items-center"
-        style={{ height: "100vh", minHeight: "600px" }}
+        className="relative overflow-hidden flex"
+        style={{ height: "80vh", minHeight: "560px" }}
       >
-        {/* Full-bleed background image — visible on ALL screen sizes */}
-        <img
-          src={HERO_BG}
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-center"
-          loading="eager"
-        />
-
-        {/* Olive-green brand overlay — keeps the light green palette */}
-        <div className="absolute inset-0 bg-[#DDE6D0]/72" />
-
-        {/* Left-side depth gradient so text reads clearly */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#2C2416]/30 via-transparent to-transparent" />
-
-        {/* Bottom fade into next section */}
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#DDE6D0] to-transparent" />
-
-        {/* Content */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 py-20">
-          <div className="max-w-2xl fade-in">
+        {/* LEFT PANEL — clean olive bg, text never overlaps image */}
+        <div className="relative z-10 w-full lg:w-[52%] bg-[#DDE6D0] flex items-center flex-shrink-0">
+          <div className="w-full px-6 sm:px-10 lg:px-14 xl:px-20 py-14 lg:py-0 fade-in">
 
             <p className="font-sans text-[10px] font-semibold tracking-[0.38em] uppercase text-[#8B6914] mb-5">
               Handcrafted with Care
             </p>
 
             <h1
-              className="font-serif font-bold text-[#2C2416] leading-[1.04] mb-4"
-              style={{ fontSize: "clamp(2.8rem, 7vw, 5.5rem)" }}
+              className="font-serif font-bold text-[#2C2416] leading-[1.04] mb-3"
+              style={{ fontSize: "clamp(2.6rem, 4.5vw, 4.5rem)" }}
             >
               Crafted with<br />Care.
             </h1>
 
+            {/* Elegant script subtitle */}
             <h2
-              className="font-serif text-[#8B6914] leading-tight mb-7"
-              style={{ fontSize: "clamp(1.6rem, 4vw, 3.5rem)", fontStyle: "italic", fontWeight: 400 }}
+              className="text-[#8B6914] leading-tight mb-7"
+              style={{
+                fontFamily: "'Dancing Script', cursive",
+                fontSize: "clamp(1.7rem, 3vw, 2.6rem)",
+                fontWeight: 700,
+              }}
             >
               Made for Elegance.
             </h2>
 
             <p
-              className="font-sans text-[#4A3B26] leading-[1.8] mb-10 max-w-[480px]"
-              style={{ fontSize: "clamp(0.875rem, 1.3vw, 1rem)" }}
+              className="font-sans text-[#4A3B26] leading-[1.8] mb-8"
+              style={{ fontSize: "clamp(0.875rem, 1.15vw, 1rem)", maxWidth: "500px" }}
             >
               Handcrafted furniture and décor that bring timeless beauty to your home — every joint, every grain, every curve considered.
             </p>
 
-            {/* CTAs — kept on all screen sizes */}
-            <div className="flex flex-wrap gap-4">
+            {/* CTA buttons */}
+            <div className="flex flex-wrap gap-3 mb-8">
               <Link
                 href="/furniture"
-                className="group inline-flex items-center gap-3 bg-[#2C2416] text-[#F5F0E8] font-sans font-semibold px-7 py-4 rounded-2xl hover:bg-[#8B6914] transition-all duration-300 active:scale-[0.97] shadow-xl"
-                style={{ fontSize: "0.875rem", letterSpacing: "0.02em" }}
+                className="group hero-btn-primary inline-flex items-center gap-2.5 font-sans font-semibold px-7 py-3.5 rounded-xl transition-all duration-300 active:scale-[0.97] shadow-md hover:shadow-lg text-[#F5F0E8]"
+                style={{ fontSize: "0.875rem" }}
               >
                 Explore Furniture
-                <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
+                <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
 
               <Link
                 href="/decor"
-                className="group inline-flex items-center gap-3 border-2 border-[#2C2416]/50 bg-[#F5F0E8]/50 backdrop-blur-sm text-[#2C2416] font-sans font-semibold px-7 py-4 rounded-2xl hover:bg-[#2C2416] hover:text-[#F5F0E8] hover:border-[#2C2416] transition-all duration-300 active:scale-[0.97]"
-                style={{ fontSize: "0.875rem", letterSpacing: "0.02em" }}
+                className="group inline-flex items-center gap-2.5 border border-[#8B6914]/60 text-[#2C2416] font-sans font-semibold px-7 py-3.5 rounded-xl hover:bg-[#8B6914]/10 hover:border-[#8B6914] transition-all duration-300 active:scale-[0.97]"
+                style={{ fontSize: "0.875rem" }}
               >
                 Explore Decor
-                <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
+                <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
 
-            {/* Trust bar */}
-            <p className="font-sans text-xs text-[#5C4A2E]/75 mt-9 flex items-center gap-2">
-              <span className="w-6 h-px bg-[#8B6914]" />
-              Free delivery on orders above ₹5,000 · 30-day returns
-            </p>
-          </div>
-
-          {/* Floating badges — bottom-right, desktop only for neatness */}
-          <div className="hidden sm:flex flex-col gap-3 absolute bottom-16 right-6 lg:right-16 xl:right-20">
-            <div className="slide-in bg-[#F5F0E8]/90 backdrop-blur-sm border border-[#DDE6D0] rounded-2xl px-5 py-3.5 shadow-xl" style={{ animationDelay: "0.5s" }}>
-              <p className="font-sans text-[10px] text-[#6B5A3E] uppercase tracking-widest mb-0.5">Est. Quality</p>
-              <p className="font-serif text-sm font-bold text-[#2C2416]">Artisan Crafted</p>
-            </div>
-            <div className="slide-in bg-[#2C2416]/90 backdrop-blur-sm text-[#F5F0E8] rounded-2xl px-5 py-3.5 shadow-xl" style={{ animationDelay: "0.65s" }}>
-              <p className="font-sans text-[10px] uppercase tracking-widest text-[#8B6914] mb-0.5">Avg. Rating</p>
-              <p className="font-serif text-sm font-bold">4.8 ★ · 200+ Reviews</p>
+            {/* Stats bar — replaces floating badges */}
+            <div className="flex flex-wrap gap-x-5 gap-y-2.5 pt-6 border-t border-[#8B6914]/20">
+              {[
+                { icon: "⭐", label: "4.9 Rating" },
+                { icon: "🚚", label: "Free Shipping" },
+                { icon: "🌿", label: "Sustainable Materials" },
+                { icon: "🛡️", label: "Premium Craftsmanship" },
+              ].map(({ icon, label }) => (
+                <span key={label} className="inline-flex items-center gap-1.5 font-sans text-[11px] font-medium text-[#4A3B26]">
+                  <span className="text-sm leading-none">{icon}</span>
+                  {label}
+                </span>
+              ))}
             </div>
           </div>
         </div>
+
+        {/* RIGHT PANEL — sharp furniture image, desktop only */}
+        <div className="hidden lg:block lg:w-[48%] relative flex-shrink-0 overflow-hidden">
+          <img
+            src={HERO_BG}
+            alt="Luxury handcrafted living room — CraftedAura"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+            loading="eager"
+          />
+          {/* Only 15% olive tint — keeps image sharp and vivid */}
+          <div className="absolute inset-0" style={{ backgroundColor: "rgba(221,230,208,0.15)" }} />
+          {/* Feather left edge to blend with text panel */}
+          <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#DDE6D0] to-transparent" />
+        </div>
+
+        {/* Mobile: subtle bottom fade */}
+        <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-[#DDE6D0]/50 to-transparent pointer-events-none" />
       </section>
 
 
       {/* ── SECTION 2 · WHY CHOOSE US ── */}
-      <section className="bg-[#F5F0E8] py-28">
+      <section className="bg-[#F5F0E8] py-36 lg:py-40">
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
 
           {/* Heading */}
-          <div className="max-w-xl mb-20">
-            <p className="font-sans text-[10px] font-semibold tracking-[0.35em] uppercase text-[#8B6914] mb-4">
+          <div className="max-w-2xl mb-20">
+            <p className="font-sans text-[10px] font-semibold tracking-[0.38em] uppercase text-[#8B6914] mb-4">
               Our Promise
             </p>
             <h2
-              className="font-serif font-bold text-[#2C2416] leading-[1.1]"
+              className="font-serif font-bold text-[#2C2416] leading-[1.1] mb-4"
               style={{ fontSize: "clamp(2rem, 4vw, 3.25rem)" }}
             >
-              Why Choose Us
+              Why Choose CraftedAura
             </h2>
+            <p className="font-sans text-[#6B5A3E] leading-relaxed" style={{ fontSize: "clamp(0.9rem, 1.2vw, 1.05rem)" }}>
+              Luxury furniture and décor handcrafted to stand the test of time.
+            </p>
           </div>
 
           {/* Cards */}
@@ -198,10 +202,16 @@ export default function HomePage() {
             {whyUs.map((item, i) => (
               <div
                 key={i}
-                className="bg-[#F5F0E8] p-8 flex flex-col gap-5 group hover:bg-[#DDE6D0]/40 transition-colors duration-300"
+                className="bg-[#F5F0E8] p-8 flex flex-col gap-5 group cursor-default
+                           shadow-sm hover:shadow-lg
+                           transition-all duration-300 hover:-translate-y-[6px]
+                           hover:bg-[#DDE6D0]/40 hover:z-10 relative"
               >
-                <div className="w-12 h-12 rounded-xl bg-[#DDE6D0] group-hover:bg-[#F5F0E8] flex items-center justify-center transition-colors duration-300 flex-shrink-0">
-                  <item.icon size={20} className="text-primary" />
+                <div className="w-12 h-12 rounded-xl bg-[#DDE6D0] group-hover:bg-[#8B6914]/15 flex items-center justify-center transition-all duration-300 flex-shrink-0">
+                  <item.icon
+                    size={20}
+                    className="text-[#8B6914] transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6"
+                  />
                 </div>
                 <div>
                   <h3 className="font-serif text-base font-semibold text-[#2C2416] mb-2 leading-snug">
