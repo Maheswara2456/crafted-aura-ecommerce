@@ -178,55 +178,52 @@ export default function HomePage() {
           <div className="absolute inset-0" style={{ backgroundColor: "rgba(237,233,223,0.88)" }} />
         </div>
 
-        {/* ── FLOATING TRUST BAR — overlaps hero bottom, luxury card effect ── */}
-        <div
-          className="absolute bottom-0 left-0 right-0 z-20 px-4 sm:px-8 lg:px-10"
-          style={{ transform: "translateY(50%)" }}
-        >
-          <div className="max-w-5xl mx-auto">
-            <div
-              className="grid grid-cols-2 lg:grid-cols-4 rounded-2xl overflow-hidden"
-              style={{
-                backgroundColor: "rgba(250,250,247,0.97)",
-                backdropFilter: "blur(12px)",
-                WebkitBackdropFilter: "blur(12px)",
-                boxShadow: "0 8px 32px rgba(44,36,22,0.10), 0 2px 8px rgba(44,36,22,0.06), inset 0 0 0 1px rgba(255,255,255,0.7)",
-              }}
-            >
-              {[
-                { Icon: Star,   title: "4.9 Rating",              sub: "Trusted by 5000+ happy customers" },
-                { Icon: Truck,  title: "Free Shipping",           sub: "Free delivery on all orders above ₹5,000" },
-                { Icon: Leaf,   title: "Sustainable Materials",   sub: "Responsibly sourced wood and fabrics" },
-                { Icon: Shield, title: "Premium Craftsmanship",   sub: "Built to last for generations with care and precision" },
-              ].map(({ Icon, title, sub }, i) => (
-                <div
-                  key={title}
-                  className="flex items-start gap-3.5 px-5 py-5"
-                  style={{
-                    borderRight: i < 3 ? "1px solid rgba(44,36,22,0.07)" : undefined,
-                    borderBottom: i < 2 ? "1px solid rgba(44,36,22,0.07)" : undefined,
-                  }}
-                >
-                  <div
-                    className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
-                    style={{ backgroundColor: "rgba(237,233,223,0.8)" }}
-                  >
-                    <Icon size={15} className="text-[#8B6914]" />
-                  </div>
-                  <div>
-                    <p className="font-serif text-[13px] font-semibold text-[#2C2416] mb-0.5">{title}</p>
-                    <p className="font-sans text-[11px] leading-relaxed" style={{ color: "#7A6A52" }}>{sub}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
       </section>
 
-      {/* Spacer so Why Choose Us doesn't sit behind the floating trust bar */}
-      <div style={{ height: "60px", backgroundColor: "#EDE9DF" }} />
-
+      {/* ── FLOATING TRUST BAR — sibling to hero, overlaps its bottom edge ── */}
+      <div
+        className="relative z-20 px-4 sm:px-8 lg:px-10"
+        style={{ marginTop: "-44px", backgroundColor: "transparent" }}
+      >
+        <div className="max-w-5xl mx-auto">
+          <div
+            className="grid grid-cols-2 lg:grid-cols-4 rounded-2xl overflow-hidden"
+            style={{
+              backgroundColor: "rgba(250,250,247,0.98)",
+              backdropFilter: "blur(12px)",
+              WebkitBackdropFilter: "blur(12px)",
+              boxShadow: "0 8px 32px rgba(44,36,22,0.10), 0 2px 8px rgba(44,36,22,0.06), inset 0 0 0 1px rgba(255,255,255,0.7)",
+            }}
+          >
+            {[
+              { Icon: Star,   title: "4.9 Rating",              sub: "Trusted by 5000+ happy customers" },
+              { Icon: Truck,  title: "Free Shipping",           sub: "Free delivery on all orders above ₹5,000" },
+              { Icon: Leaf,   title: "Sustainable Materials",   sub: "Responsibly sourced wood and fabrics" },
+              { Icon: Shield, title: "Premium Craftsmanship",   sub: "Built to last for generations with care and precision" },
+            ].map(({ Icon, title, sub }, i) => (
+              <div
+                key={title}
+                className="flex items-start gap-3.5 px-5 py-5"
+                style={{
+                  borderRight: i < 3 ? "1px solid rgba(44,36,22,0.07)" : undefined,
+                  borderBottom: i < 2 ? "1px solid rgba(44,36,22,0.07)" : undefined,
+                }}
+              >
+                <div
+                  className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
+                  style={{ backgroundColor: "rgba(237,233,223,0.8)" }}
+                >
+                  <Icon size={15} className="text-[#8B6914]" />
+                </div>
+                <div>
+                  <p className="font-serif text-[13px] font-semibold text-[#2C2416] mb-0.5">{title}</p>
+                  <p className="font-sans text-[11px] leading-relaxed" style={{ color: "#7A6A52" }}>{sub}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
 
       {/* ── SECTION 2 · WHY CHOOSE US ── */}
       <section className="bg-[#F5F0E8] py-36 lg:py-40">
