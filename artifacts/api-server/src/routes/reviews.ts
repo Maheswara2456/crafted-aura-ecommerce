@@ -17,7 +17,7 @@ router.get("/:id/reviews", async (req, res) => {
 });
 
 router.post("/:id/reviews", requireAuth, async (req, res) => {
-  const productId = parseInt(req.params.id);
+   const productId = parseInt(String(req.params.id));
   if (isNaN(productId)) { res.status(400).json({ error: "Invalid id" }); return; }
   const userId = (req as any).user.id;
   const { rating, comment } = req.body;

@@ -15,7 +15,12 @@ const STATUS_STYLES: Record<string, string> = {
 
 export default function OrdersPage() {
   const [, navigate] = useLocation();
-  const { data: orders = [], isLoading } = useListOrders({ query: { enabled: isLoggedIn() } });
+  const { data: orders = [], isLoading } = useListOrders({
+  query: {
+    queryKey: ["orders"],
+    enabled: isLoggedIn(),
+  },
+});
 
   if (!isLoggedIn()) {
     return (

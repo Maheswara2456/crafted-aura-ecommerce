@@ -123,7 +123,11 @@ router.get("/admin", requireAdmin, async (_req, res) => {
 // GET /api/orders/:id — single order
 router.get("/:id", requireAuth, async (req, res) => {
   const userId = (req as any).user.id;
-  const id = parseInt(req.params.id);
+  const idParam = Array.isArray(req.params.id)
+  ? req.params.id[0]
+  : req.params.id;
+
+const id = parseInt(idParam, 10);
   if (isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
   const where = (req as any).user.role === "admin"
     ? eq(ordersTable.id, id)
@@ -135,7 +139,11 @@ router.get("/:id", requireAuth, async (req, res) => {
 
 // PATCH /api/orders/:id/status — update status (admin)
 router.patch("/:id/status", requireAdmin, async (req, res) => {
-  const id = parseInt(req.params.id);
+  const idParam = Array.isArray(req.params.id)
+  ? req.params.id[0]
+  : req.params.id;
+
+const id = parseInt(idParam, 10);
   if (isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
   const { status } = req.body;
   const [order] = await db.update(ordersTable).set({ status, updatedAt: new Date() }).where(eq(ordersTable.id, id)).returning();

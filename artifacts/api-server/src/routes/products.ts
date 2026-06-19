@@ -105,6 +105,7 @@ router.get("/", async (req, res) => {
     limit: limitNum,
   });
 });
+
 router.get("/featured", async (_req, res) => {
   const products = await db.select().from(productsTable).where(eq(productsTable.featured, true)).orderBy(desc(productsTable.rating)).limit(8);
   res.json(products.map(formatProduct));
@@ -161,7 +162,7 @@ router.post("/", requireAdmin, async (req, res) => {
 });
 
 router.patch("/:id", requireAdmin, async (req, res) => {
-  const id = parseInt(req.params.id);
+  const id = parseInt(String(req.params.id));
   if (isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
   const updates: any = {};
   const fields = ["name", "description", "price", "originalPrice", "category", "subcategory", "images", "stock", "featured", "tags"];
@@ -177,7 +178,7 @@ router.patch("/:id", requireAdmin, async (req, res) => {
 });
 
 router.delete("/:id", requireAdmin, async (req, res) => {
-  const id = parseInt(req.params.id);
+  const id = parseInt(String(req.params.id));
   if (isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
   await db.delete(productsTable).where(eq(productsTable.id, id));
   res.status(204).send();

@@ -15,9 +15,11 @@ export default function CartPage() {
   const queryClient = useQueryClient();
 
   const { data: cart, isLoading } = useGetCart({
-    query: { enabled: isLoggedIn() },
-  });
-
+  query: {
+    queryKey: ["cart"],
+    enabled: isLoggedIn(),
+  },
+});
   const updateItem = useUpdateCartItem();
   const removeItem = useRemoveCartItem();
 

@@ -17,7 +17,12 @@ export default function Navbar() {
   const currentUser = getCurrentUser();
   const queryClient = useQueryClient();
 
-  const { data: cart } = useGetCart({ query: { enabled: loggedIn } });
+  const { data: cart } = useGetCart({
+  query: {
+    queryKey: ["cart"],
+    enabled: loggedIn,
+  },
+});
   const cartCount = cart?.items?.reduce((s, i) => s + i.quantity, 0) ?? 0;
 
   function handleLogout() {

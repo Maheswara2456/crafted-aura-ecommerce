@@ -60,7 +60,7 @@ export default function AdminPage() {
 
   function handleDelete(id: number) {
     if (!confirm("Delete this product?")) return;
-    deleteProduct.mutate({ params: { id } }, {
+   deleteProduct.mutate({ id }, {
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: getListProductsQueryKey() });
         toast({ title: "Product deleted" });
@@ -81,7 +81,10 @@ export default function AdminPage() {
       tags: form.tags.split(",").map(s => s.trim()).filter(Boolean),
     };
     if (editId) {
-      updateProduct.mutate({ params: { id: editId }, data: payload }, {
+      updateProduct.mutate({
+  id: editId,
+  data: payload,
+}, {
         onSuccess: () => {
           queryClient.invalidateQueries({ queryKey: getListProductsQueryKey() });
           toast({ title: "Product updated" });
@@ -100,7 +103,10 @@ export default function AdminPage() {
   }
 
   function handleStatusChange(orderId: number, status: string) {
-    updateStatus.mutate({ params: { id: orderId }, data: { status: status as any } }, {
+    updateStatus.mutate({
+  id: orderId,
+  data: { status: status as any },
+}, {
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: getListAllOrdersQueryKey() });
         toast({ title: "Order status updated" });

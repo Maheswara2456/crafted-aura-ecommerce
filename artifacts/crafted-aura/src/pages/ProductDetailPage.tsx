@@ -208,13 +208,18 @@ console.log("comment =", reviewComment);
               <span className="flex items-center gap-1.5"><RotateCcw size={13} className="text-primary" /> Easy Returns</span>
             </div>
 
-            {product.tags?.length > 0 && (
-              <div className="mt-6 flex flex-wrap gap-2">
-                {product.tags.map(tag => (
-                  <span key={tag} className="font-sans text-xs px-3 py-1 bg-[#DDE6D0] text-[#6B5A3E] rounded-full">{tag}</span>
-                ))}
-              </div>
-            )}
+           {(product.tags ?? []).length > 0 && (
+  <div className="mt-6 flex flex-wrap gap-2">
+    {(product.tags ?? []).map(tag => (
+      <span
+        key={tag}
+        className="font-sans text-xs px-3 py-1 bg-[#DDE6D0] text-[#6B5A3E] rounded-full"
+      >
+        {tag}
+      </span>
+    ))}
+  </div>
+)}
           </div>
         </div>
 

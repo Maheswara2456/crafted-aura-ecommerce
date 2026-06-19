@@ -54,7 +54,11 @@ router.post("/", requireAuth, async (req, res) => {
 
 router.patch("/:id", requireAuth, async (req, res) => {
   const userId = (req as any).user.id;
-  const id = parseInt(req.params.id);
+  const idParam = Array.isArray(req.params.id)
+  ? req.params.id[0]
+  : req.params.id;
+
+const id = parseInt(idParam, 10);
   if (isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
   const { quantity } = req.body;
   const [item] = await db.update(cartTable).set({ quantity }).where(and(eq(cartTable.id, id), eq(cartTable.userId, userId))).returning();
@@ -65,7 +69,11 @@ router.patch("/:id", requireAuth, async (req, res) => {
 
 router.delete("/:id", requireAuth, async (req, res) => {
   const userId = (req as any).user.id;
-  const id = parseInt(req.params.id);
+  const idParam = Array.isArray(req.params.id)
+  ? req.params.id[0]
+  : req.params.id;
+
+const id = parseInt(idParam, 10);
   if (isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
   await db.delete(cartTable).where(and(eq(cartTable.id, id), eq(cartTable.userId, userId)));
   res.status(204).send();
