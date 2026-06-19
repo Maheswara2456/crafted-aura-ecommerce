@@ -1,272 +1,566 @@
-# CraftedAura
+# CraftedAura – Premium Furniture & Decor E-Commerce Platform
 
-CraftedAura is a premium handcrafted furniture and home décor e-commerce platform designed to deliver a luxury artisan shopping experience. Inspired by high-end furniture brands, the platform focuses on elegant design, timeless aesthetics, and a seamless user experience.
+CraftedAura is a full-stack e-commerce platform designed for premium furniture and home décor shopping. The application provides a modern shopping experience with product browsing, category filtering, authentication, cart management, checkout, order tracking, and review functionality.
 
----
-
-## Live Project
-
-Coming Soon
+Built with a scalable architecture using React, Node.js, Express, PostgreSQL, and deployed on Render with Neon PostgreSQL.
 
 ---
 
-## Overview
-
-CraftedAura showcases carefully curated furniture and décor collections with a premium showroom-style interface. The platform is built with modern web technologies and designed to provide a smooth, responsive, and visually appealing shopping experience.
-
----
-
-## Features
-
-### Homepage
-- Luxury artisan hero section
-- Premium handcrafted furniture branding
-- Elegant typography and color palette
-- Trust indicators
-- Responsive layout
-
-### Product Experience
-- Furniture collections
-- Home décor collections
-- Product browsing
-- Category organization
-- Premium product presentation
-
-### User Experience
-- Responsive design
-- Mobile-friendly interface
-- Smooth navigation
-- Clean modern UI
-- Fast performance
-
-### Future Features
-- User Authentication
-- Wishlist
-- Shopping Cart
-- Secure Checkout
-- Order Management
-- Admin Dashboard
-- Product Management System
-- Inventory Tracking
-- Payment Gateway Integration
-- Order Tracking
-- Customer Accounts
-
----
-
-## Technology Stack
+## 🌐 Live Demo
 
 ### Frontend
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
+https://crafted-aura-ecommerce.onrender.com
 
-### Backend (Planned)
+### Backend API
+https://crafted-aura-api.onrender.com
+
+---
+
+## 📖 Project Overview
+
+CraftedAura is a luxury furniture and décor marketplace where users can:
+
+- Browse furniture collections
+- Explore décor collections
+- Search products instantly
+- Filter products by category
+- View detailed product information
+- Add products to cart
+- Buy products directly
+- Place orders
+- Track order status
+- Manage bookings/orders
+- Submit product reviews
+- Create accounts and authenticate securely
+
+The platform follows modern e-commerce practices and provides a clean, responsive, and premium user interface.
+
+---
+
+# ✨ Features
+
+## Home Page
+
+- Premium luxury landing page
+- Featured categories section
+- Collection showcase
+- Why Choose CraftedAura section
+- Responsive navigation
+- Footer navigation
+- Collection shortcuts
+
+---
+
+## Authentication System
+
+### User Registration
+
+- Create account
+- Email-based registration
+- Secure password storage
+- Form validation
+
+### User Login
+
+- User authentication
+- Protected routes
+- Session persistence
+- Automatic redirection
+
+Protected actions require login:
+
+- Add to Cart
+- Buy Now
+- Checkout
+- My Bookings
+
+---
+
+## Furniture Collection
+
+Categories include:
+
+- Sofas
+- Chairs
+- Tables
+- Storage
+- Beds
+
+Features:
+
+- Category filtering
+- Product search
+- Product sorting
+- Product listing
+- Discount display
+- Ratings display
+
+---
+
+## Decor Collection
+
+Categories include:
+
+- Vases
+- Wall Decor
+- Table Decor
+- Lighting
+- Planters
+
+Features:
+
+- Category filtering
+- Product search
+- Product sorting
+- Responsive product grid
+
+---
+
+## Product Details
+
+Each product contains:
+
+- Product images
+- Product title
+- Category
+- Description
+- Ratings
+- Reviews
+- Quantity selector
+- Price
+- Discount information
+- Add to Cart
+- Buy Now
+
+Tabs:
+
+- Description
+- Details
+- Reviews
+
+---
+
+## Cart System
+
+Features:
+
+- Add products
+- Remove products
+- Update quantity
+- Dynamic pricing
+- Cart persistence
+- Direct checkout
+
+---
+
+## Checkout System
+
+Shipping Information:
+
+- Full Name
+- Phone Number
+- Email
+- Address
+- City
+- State
+- Pincode
+
+Payment Options:
+
+- Cash On Delivery (COD)
+- Google Pay
+- PhonePe
+- UPI Payment
+
+Order Summary:
+
+- Product information
+- Quantity
+- Shipping
+- Total amount
+
+---
+
+## Order Management
+
+Users can:
+
+- View order history
+- Open order details
+- Track order status
+
+Order Tracking Stages:
+
+1. Pending
+2. Confirmed
+3. Processing
+4. Shipped
+5. Delivered
+
+---
+
+## Review System
+
+Users can:
+
+- Submit reviews
+- View product reviews
+- See ratings
+
+---
+
+## Search System
+
+Implemented across:
+
+- Furniture collection
+- Decor collection
+
+Features:
+
+- Real-time filtering
+- Fast product discovery
+
+---
+
+## Responsive Design
+
+Designed for:
+
+- Desktop
+- Laptop
+- Tablet
+- Mobile devices
+
+---
+
+# 🛠️ Tech Stack
+
+## Frontend
+
+- React.js
+- React Router
+- Axios
+- CSS3
+- Responsive Design
+
+## Backend
+
 - Node.js
 - Express.js
 
-### Database (Planned)
+## Database
+
+- PostgreSQL
+
+## Cloud Services
+
 - Neon PostgreSQL
+- Render Deployment
 
-### Deployment
-- Vercel
+## Authentication
 
-### Version Control
-- Git
-- GitHub
-
----
-
-## Project Structure
-
-```bash
-crafted-aura-ecommerce/
-│
-├── lib/
-├── scripts/
-├── attached_assets/
-├── artifacts/
-│
-├── package.json
-├── pnpm-lock.yaml
-├── pnpm-workspace.yaml
-├── tsconfig.json
-├── tsconfig.base.json
-│
-└── README.md
-```
+- JWT Authentication
+- Protected Routes
 
 ---
 
-## Installation
+# 🏗️ System Architecture
 
-Clone the repository:
+Frontend (React)
+↓
+REST API (Express.js)
+↓
+PostgreSQL Database (Neon)
+
+---
+
+# 📂 Core Modules
+
+## Authentication Module
+
+Handles:
+
+- Registration
+- Login
+- Logout
+- Session Management
+
+---
+
+## Product Module
+
+Handles:
+
+- Product listing
+- Product details
+- Categories
+- Search
+- Filtering
+
+---
+
+## Cart Module
+
+Handles:
+
+- Add to cart
+- Remove from cart
+- Quantity management
+
+---
+
+## Checkout Module
+
+Handles:
+
+- Shipping information
+- Payment method selection
+- Order placement
+
+---
+
+## Orders Module
+
+Handles:
+
+- Order creation
+- Order history
+- Tracking status
+
+---
+
+## Reviews Module
+
+Handles:
+
+- Product reviews
+- Product ratings
+
+---
+
+# 🔒 Protected Routes
+
+The following routes require authentication:
+
+- Add To Cart
+- Buy Now
+- Checkout
+- Orders
+- My Bookings
+
+If an unauthenticated user attempts access, they are redirected to the Login page.
+
+---
+
+# 🗄️ Database Entities
+
+### Users
+
+- id
+- name
+- email
+- password
+
+### Products
+
+- id
+- name
+- description
+- category
+- image
+- price
+- stock
+
+### Categories
+
+- id
+- name
+
+### Cart
+
+- id
+- user_id
+- product_id
+- quantity
+
+### Orders
+
+- id
+- user_id
+- total_amount
+- status
+
+### Reviews
+
+- id
+- user_id
+- product_id
+- rating
+- review
+
+---
+
+# 🚀 Installation
+
+## Clone Repository
 
 ```bash
-git clone https://github.com/Maheswara2456/crafted-aura-ecommerce.git
+git clone <your-repository-url>
 ```
 
-Move into project directory:
+## Frontend Setup
 
 ```bash
-cd crafted-aura-ecommerce
+cd frontend
+npm install
+npm run dev
 ```
 
-Install dependencies:
+## Backend Setup
 
 ```bash
-pnpm install
-```
-
-Start development server:
-
-```bash
-pnpm dev
+cd backend
+npm install
+npm start
 ```
 
 ---
 
-## Production Build
+# ⚙️ Environment Variables
 
-Build the application:
+Backend `.env`
 
-```bash
-pnpm build
-```
+```env
+PORT=5000
 
-Preview production build:
+DATABASE_URL=your_neon_database_url
 
-```bash
-pnpm preview
+JWT_SECRET=your_secret_key
 ```
 
 ---
 
-## Design Philosophy
+# 📡 API Features
 
-CraftedAura follows a luxury furniture showroom aesthetic inspired by premium brands.
+Authentication APIs
 
-### Design Principles
+- Register User
+- Login User
 
-- Timeless elegance
-- Warm neutral color palette
-- Premium typography
-- Natural materials
-- Soft luxury lighting
-- Spacious layouts
-- Modern handcrafted feel
+Products APIs
 
-### Color Palette
+- Get Products
+- Get Product By ID
+- Filter Products
 
-- Warm Ivory
-- Soft Sage
-- Cream Beige
-- Natural Oak
-- Luxury Gold Accents
+Cart APIs
+
+- Add Item
+- Update Quantity
+- Delete Item
+
+Orders APIs
+
+- Create Order
+- Get Orders
+- Get Order Details
+
+Reviews APIs
+
+- Add Review
+- Get Reviews
 
 ---
 
-## Development Roadmap
+# 📈 Future Enhancements
 
-### Phase 1
-- Homepage Design
-- Premium Hero Section
-- Trust Bar
-- Collections Layout
+The following upgrades are planned for the next version:
 
-### Phase 2
+### Payment Gateway Integration
+
+- Razorpay
+- Stripe
+- PayPal
+
+### WhatsApp Integration
+
+- Order Confirmation
+- Shipping Updates
+- Delivery Notifications
+
+### Admin Dashboard
+
 - Product Management
-- Product Detail Pages
-- Search Functionality
-
-### Phase 3
-- Authentication System
-- User Accounts
-- Wishlist
-
-### Phase 4
-- Shopping Cart
-- Checkout Flow
-- Payment Integration
-
-### Phase 5
-- Neon Database Integration
+- Category Management
+- Inventory Management
 - Order Management
-- Admin Dashboard
 
-### Phase 6
-- Deployment
-- Performance Optimization
-- SEO Optimization
+### Advanced Features
 
----
+- Wishlist
+- Coupon System
+- Invoice Generation
+- Email Notifications
+- Product Recommendations
+- Analytics Dashboard
 
-## Current Status
+### Performance Improvements
 
-### Completed
-- Premium Homepage
-- Hero Section
-- Trust Bar
-- Responsive Layout
-- GitHub Integration
-- Project Structure Setup
-
-### In Progress
-- UI Polish
-- Bug Fixing
-- Component Refinement
-
-### Planned
-- Database Integration
-- Authentication
-- Product Management
-- Deployment
+- Redis Caching
+- Image Optimization
+- Lazy Loading
+- CDN Support
 
 ---
 
-## Screenshots
+# 🎯 Learning Outcomes
 
-### Homepage
-(Add screenshots after deployment)
+Through this project I gained hands-on experience with:
 
-### Collections
-(Add screenshots after deployment)
-
-### Product Pages
-(Add screenshots after deployment)
-
----
-
-## Contributing
-
-Contributions, suggestions, and improvements are welcome.
-
-1. Fork the repository
-2. Create a feature branch
-3. Commit changes
-4. Push to GitHub
-5. Create a Pull Request
+- Full Stack Development
+- React Application Architecture
+- REST API Development
+- PostgreSQL Database Design
+- Authentication Systems
+- E-Commerce Workflows
+- Deployment and Production Hosting
+- State Management
+- Route Protection
+- Real-world Project Development
 
 ---
 
-## Author
+## 👨‍💻 Author
 
-**Mahesh Reddy**
+Mahesh Reddy
 
-B.Tech – Computer Science and Engineering
+B.Tech CSE – Mohan Babu University
 
-Mohan Babu University
-
-Andhra Pradesh, India
+Passionate about Full Stack Development, Scalable Web Applications, and Building Real-World Software Products.
 
 GitHub:
 https://github.com/Maheswara2456
 
+Project Repository:
+https://github.com/Maheswara2456/crafted-aura-ecommerce
+
 ---
 
-## License
+# ⭐ Project Status
 
-This project is developed for educational, portfolio, and learning purposes.
+Current Version: v1.0
 
-© 2026 CraftedAura. All Rights Reserved.
+Status: Active Development
+
+Upcoming Version:
+
+- WhatsApp Integration
+- Online Payments
+- Admin Dashboard
+- Advanced Product Management
+- Production-Level Enhancements
+
+---
+
+CraftedAura – Handcrafted. Premium. Timeless.
