@@ -62,6 +62,58 @@ router.post("/", requireAuth, async (req, res) => {
   res.status(201).json(await buildOrder(order));
 });
 
+// POST /api/orders/buy-now
+router.post("/buy-now", requireAuth, async (req, res) => {
+  const userId = (req as any).user.id;
+
+  const {
+    productId,
+    quantity,
+    shippingAddress,
+  } = req.body;
+
+  if (!productId || !quantity || !shippingAddress) {
+    res.status(400).json({
+      error: "productId, quantity and shippingAddress required",
+    });
+    return;
+  }
+
+  const [product] = await db
+    .select()
+    .from(productsTable)
+    .where(eq(productsTable.id, productId))
+    .limit(1);
+
+  if (!product) {
+    res.status(404).json({
+      error: "Product not found",
+    });
+    return;
+  }
+
+  const total = parseFloat(product.price) * quantity;
+
+  const [order] = await db
+    .insert(ordersTable)
+    .values({
+      userId,
+      status: "pending",
+      total: String(total),
+      shippingAddress,
+    })
+    .returning();
+
+  await db.insert(orderItemsTable).values({
+    orderId: order.id,
+    productId,
+    quantity,
+    price: String(product.price),
+  });
+
+  res.status(201).json(await buildOrder(order));
+});
+
 // GET /api/orders/admin — all orders (admin)
 router.get("/admin", requireAdmin, async (_req, res) => {
   const orders = await db.select().from(ordersTable).orderBy(ordersTable.createdAt);

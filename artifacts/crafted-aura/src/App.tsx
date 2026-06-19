@@ -11,6 +11,7 @@ import FurniturePage from "@/pages/FurniturePage";
 import DecorPage from "@/pages/DecorPage";
 import ProductDetailPage from "@/pages/ProductDetailPage";
 import CartPage from "@/pages/CartPage";
+import CheckoutPage from "@/pages/CheckoutPage";
 import LoginPage from "@/pages/LoginPage";
 import RegisterPage from "@/pages/RegisterPage";
 import OrdersPage from "@/pages/OrdersPage";
@@ -40,6 +41,7 @@ function Router() {
           <Route path="/decor" component={DecorPage} />
           <Route path="/products/:id" component={ProductDetailPage} />
           <Route path="/cart" component={CartPage} />
+          <Route path="/checkout" component={CheckoutPage} />
           <Route path="/login" component={LoginPage} />
           <Route path="/register" component={RegisterPage} />
           <Route path="/orders" component={OrdersPage} />

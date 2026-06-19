@@ -23,34 +23,88 @@ function formatProduct(p: any) {
     createdAt: p.createdAt instanceof Date ? p.createdAt.toISOString() : p.createdAt,
   };
 }
-
 router.get("/", async (req, res) => {
-  const { category, search, sort, page = "1", limit = "12" } = req.query as Record<string, string>;
-  const pageNum = Math.max(1, parseInt(page));
-  const limitNum = Math.min(48, Math.max(1, parseInt(limit)));
+  const {
+    category,
+    subcategory,
+    search,
+    sort,
+    page = "1",
+    limit = "12",
+  } = req.query as Record<string, string>;
+
+  const pageNum = Math.max(1, Number(page));
+  const limitNum = Math.min(48, Math.max(1, Number(limit)));
   const offset = (pageNum - 1) * limitNum;
 
-  let conditions: any[] = [];
-  if (category) conditions.push(eq(productsTable.category, category));
-  if (search) conditions.push(ilike(productsTable.name, `%${search}%`));
+  const conditions: any[] = [];
 
-  let orderBy: any;
-  switch (sort) {
-    case "price_asc": orderBy = asc(productsTable.price); break;
-    case "price_desc": orderBy = desc(productsTable.price); break;
-    case "popular": orderBy = desc(productsTable.reviewCount); break;
-    default: orderBy = desc(productsTable.createdAt);
+  // Category filter
+  if (category) {
+    conditions.push(eq(productsTable.category, category));
   }
 
-  const where = conditions.length > 0 ? and(...conditions) : undefined;
+  // Subcategory filter
+  if (subcategory) {
+    conditions.push(eq(productsTable.subcategory, subcategory));
+  }
+
+  // Search filter
+  if (search) {
+    conditions.push(
+      ilike(productsTable.name, `%${search}%`)
+    );
+  }
+
+  let orderBy: any;
+
+  switch (sort) {
+    case "price_asc":
+      orderBy = asc(productsTable.price);
+      break;
+
+    case "price_desc":
+      orderBy = desc(productsTable.price);
+      break;
+
+    case "popular":
+      orderBy = desc(productsTable.reviewCount);
+      break;
+
+    default:
+      orderBy = desc(productsTable.createdAt);
+      break;
+  }
+
+  const where =
+    conditions.length > 0
+      ? and(...conditions)
+      : undefined;
+
   const [products, [{ count }]] = await Promise.all([
-    db.select().from(productsTable).where(where).orderBy(orderBy).limit(limitNum).offset(offset),
-    db.select({ count: sql<number>`count(*)::int` }).from(productsTable).where(where),
+    db
+      .select()
+      .from(productsTable)
+      .where(where)
+      .orderBy(orderBy)
+      .limit(limitNum)
+      .offset(offset),
+
+    db
+      .select({
+        count: sql<number>`count(*)::int`,
+      })
+      .from(productsTable)
+      .where(where),
   ]);
 
-  res.json({ products: products.map(formatProduct), total: count, page: pageNum, limit: limitNum });
+  res.json({
+    products: products.map(formatProduct),
+    total: count,
+    page: pageNum,
+    limit: limitNum,
+  });
 });
-
 router.get("/featured", async (_req, res) => {
   const products = await db.select().from(productsTable).where(eq(productsTable.featured, true)).orderBy(desc(productsTable.rating)).limit(8);
   res.json(products.map(formatProduct));

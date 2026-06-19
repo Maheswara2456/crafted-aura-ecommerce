@@ -1,10 +1,12 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { ShoppingCart, Star } from "lucide-react";
-import { useAddToCart, getGetCartQueryKey } from "@workspace/api-client-react";
+import {
+  useAddToCart,
+  getGetCartQueryKey,
+} from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { isLoggedIn } from "@/lib/auth";
 import { formatPrice } from "@/lib/utils";
-import { useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 
 interface Product {
@@ -18,7 +20,11 @@ interface Product {
   category: string;
 }
 
-export default function ProductCard({ product }: { product: Product }) {
+export default function ProductCard({
+  product,
+}: {
+  product: Product;
+}) {
   const [, navigate] = useLocation();
   const queryClient = useQueryClient();
   const addToCart = useAddToCart();
@@ -27,55 +33,110 @@ export default function ProductCard({ product }: { product: Product }) {
   function handleAddToCart(e: React.MouseEvent) {
     e.preventDefault();
     e.stopPropagation();
-    if (!isLoggedIn()) { navigate("/login"); return; }
+
+    if (!isLoggedIn()) {
+      navigate("/login");
+      return;
+    }
+
     addToCart.mutate(
-      { data: { productId: product.id, quantity: 1 } },
+      {
+        data: {
+          productId: product.id,
+          quantity: 1,
+        },
+      },
       {
         onSuccess: () => {
-          queryClient.invalidateQueries({ queryKey: getGetCartQueryKey() });
-          toast({ title: "Added to cart", description: product.name });
+          queryClient.invalidateQueries({
+            queryKey: getGetCartQueryKey(),
+          });
+
+          toast({
+            title: "Added to cart",
+            description: product.name,
+          });
         },
       }
     );
   }
 
-  const img = product.images?.[0] || "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80";
-  const discount = product.originalPrice ? Math.round((1 - product.price / product.originalPrice) * 100) : null;
+  const img =
+    product.images?.[0] ||
+    "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80";
+
+  const discount = product.originalPrice
+    ? Math.round(
+        (1 - product.price / product.originalPrice) * 100
+      )
+    : null;
 
   return (
     <Link href={`/products/${product.id}`}>
-      <div className="product-card group bg-[#F5F0E8] rounded-2xl overflow-hidden cursor-pointer border border-[#DDE6D0]/60 shadow-sm hover:shadow-lg">
-        <div className="relative overflow-hidden aspect-[4/3]">
-          <img src={img} alt={product.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+      <div className="group bg-[#F5F0E8] rounded-xl overflow-hidden cursor-pointer border border-[#DDE6D0] shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+
+       <div className="relative overflow-hidden h-46 rounded-t-xl">
+          <img
+            src={img}
+            alt={product.name}
+            loading="lazy"
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+
           {discount && (
-            <span className="absolute top-3 left-3 bg-primary text-white text-xs font-sans font-semibold px-2 py-1 rounded-lg">
+            <span className="absolute top-2 left-2 bg-primary text-white text-[11px] font-semibold px-2 py-1 rounded-md shadow-sm">
               -{discount}%
             </span>
           )}
+
           <button
             onClick={handleAddToCart}
             disabled={addToCart.isPending}
-            className="absolute bottom-3 right-3 bg-[#2C2416] text-white p-2.5 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-primary shadow-md active:scale-95"
+            className="absolute bottom-2 right-2 bg-[#2C2416] text-white p-2 rounded-lg shadow-md transition-all duration-300 hover:bg-primary"
           >
-            <ShoppingCart size={16} />
+            <ShoppingCart size={15} />
           </button>
         </div>
-        <div className="p-4">
-          <p className="font-sans text-xs text-[#6B5A3E] uppercase tracking-wider mb-1">{product.category}</p>
-          <h3 className="font-serif text-base font-semibold text-[#2C2416] mb-2 line-clamp-2 leading-snug">{product.name}</h3>
-          <div className="flex items-center gap-1 mb-3">
-            {[1,2,3,4,5].map(s => (
-              <Star key={s} size={11} className={s <= Math.round(product.rating) ? "fill-primary text-primary" : "text-[#DDE6D0] fill-[#DDE6D0]"} />
+
+        <div className="p-3">
+          <p className="text-[11px] uppercase tracking-wider text-[#6B5A3E] mb-1">
+            {product.category}
+          </p>
+
+          <h3 className="font-serif text-[17px] font-semibold text-[#2C2416] line-clamp-2 min-h-3 eading-snug mb-2">
+            {product.name}
+          </h3>
+          <div className="flex items-center gap-1 mb-2">
+            {[1, 2, 3, 4, 5].map((s) => (
+              <Star
+                key={s}
+                size={10}
+                className={
+                  s <= Math.round(product.rating)
+                    ? "fill-primary text-primary"
+                    : "fill-[#DDE6D0] text-[#DDE6D0]"
+                }
+              />
             ))}
-            <span className="font-sans text-xs text-[#6B5A3E] ml-1">({product.reviewCount})</span>
+
+            <span className="text-xs text-[#6B5A3E] ml-1">
+              ({product.reviewCount})
+            </span>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="font-sans font-semibold text-[#2C2416] text-base">{formatPrice(product.price)}</span>
+
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="font-semibold text-[#2C2416] text-lg">
+              {formatPrice(product.price)}
+            </span>
+
             {product.originalPrice && (
-              <span className="font-sans text-sm text-[#6B5A3E] line-through">{formatPrice(product.originalPrice)}</span>
+              <span className="text-sm text-[#8D7A5F] line-through">
+                {formatPrice(product.originalPrice)}
+              </span>
             )}
           </div>
         </div>
+
       </div>
     </Link>
   );

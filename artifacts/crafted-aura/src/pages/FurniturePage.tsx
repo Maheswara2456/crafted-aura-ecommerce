@@ -35,22 +35,22 @@ export default function FurniturePage() {
     <div className="min-h-screen bg-[#DDE6D0]">
       {/* Header */}
       <div className="bg-[#F5F0E8] border-b border-[#DDE6D0]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
           <div className="flex items-center gap-2 text-xs font-sans text-[#6B5A3E] mb-3">
             <a href="/" className="hover:text-primary transition-colors">Home</a>
             <ChevronRight size={12} />
             <span className="text-[#2C2416]">Furniture</span>
           </div>
-          <h1 className="font-serif text-4xl font-bold text-[#2C2416]">Furniture Collection</h1>
+         <h1 className="font-serif text-3xl lg:text-4xl font-bold text-[#2C2416]">Furniture Collection</h1>
           <p className="font-sans text-sm text-[#6B5A3E] mt-2">Exquisite furniture pieces crafted with precision and passion</p>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex flex-col lg:flex-row gap-8">
+     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+        <div className="flex flex-col lg:flex-row gap-6">
           {/* Sidebar */}
-          <aside className="lg:w-56 flex-shrink-0">
-            <div className="bg-[#F5F0E8] rounded-2xl p-5 shadow-sm sticky top-24">
+        <aside className="lg:w-56 shrink-0">
+            <div className="bg-[#F5F0E8] rounded-2xl p-4 shadow-sm sticky top-24">
               <h3 className="font-sans text-sm font-semibold text-[#2C2416] mb-4 flex items-center gap-2">
                 <Filter size={14} /> Categories
               </h3>
@@ -72,7 +72,7 @@ export default function FurniturePage() {
           {/* Main */}
           <div className="flex-1">
             {/* Toolbar */}
-            <div className="flex flex-col sm:flex-row gap-3 mb-6">
+            <div className="flex flex-col sm:flex-row gap-3 mb-4">
               <div className="flex-1 relative">
                 <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6B5A3E]" />
                 <input
@@ -80,13 +80,11 @@ export default function FurniturePage() {
                   value={search}
                   onChange={e => setSearch(e.target.value)}
                   placeholder="Search furniture..."
-                  className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-[#F5F0E8] border border-[#DDE6D0] font-sans text-sm text-[#2C2416] placeholder-[#6B5A3E] outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full pl-9 pr-4 py-2 rounded-xl bg-[#F5F0E8] border border-[#DDE6D0] font-sans text-sm text-[#2C2416] placeholder-[#6B5A3E] outline-none focus:ring-2 focus:ring-primary/30"
                 />
               </div>
               <div className="flex items-center gap-2">
-                <button className="flex items-center gap-2 px-4 py-2.5 bg-[#F5F0E8] border border-[#DDE6D0] rounded-xl font-sans text-sm text-[#2C2416] hover:bg-[#DDE6D0] transition-colors">
-                  <Filter size={14} /> Filter
-                </button>
+                
                 <select
                   value={sort}
                   onChange={e => setSort(e.target.value)}
@@ -99,10 +97,10 @@ export default function FurniturePage() {
             <p className="font-sans text-xs text-[#6B5A3E] mb-5">Showing {products.length} of {total} products</p>
 
             {isLoading ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {[...Array(9)].map((_, i) => (
                   <div key={i} className="bg-[#F5F0E8] rounded-2xl overflow-hidden animate-pulse">
-                    <div className="aspect-[4/3] bg-[#DDE6D0]" />
+                    <div className="aspect-video bg-[#DDE6D0]" />
                     <div className="p-4 space-y-2">
                       <div className="h-3 bg-[#DDE6D0] rounded w-1/3" />
                       <div className="h-4 bg-[#DDE6D0] rounded w-3/4" />

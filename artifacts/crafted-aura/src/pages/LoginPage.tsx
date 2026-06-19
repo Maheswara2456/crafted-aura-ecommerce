@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 import { useLogin } from "@workspace/api-client-react";
 import { setToken } from "@/lib/auth";
 import { useToast } from "@/hooks/use-toast";
-import heroImg from "@assets/ChatGPT_Image_Jun_18,_2026,_03_37_48_AM_1781734080968.png";
+import heroImg from "@assets/demo.png";
 
 export default function LoginPage() {
   const [, navigate] = useLocation();

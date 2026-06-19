@@ -59,11 +59,33 @@ export default function Navbar() {
                 <div className="absolute top-full left-0 mt-1 w-44 bg-[#F5F0E8] rounded-xl shadow-lg border border-[#DDE6D0] py-2 slide-in">
                   <Link href="/furniture" className="block px-4 py-2 text-sm font-sans text-[#2C2416] hover:bg-[#DDE6D0] hover:text-primary transition-colors" onClick={() => setCollectionsOpen(false)}>Furniture</Link>
                   <Link href="/decor" className="block px-4 py-2 text-sm font-sans text-[#2C2416] hover:bg-[#DDE6D0] hover:text-primary transition-colors" onClick={() => setCollectionsOpen(false)}>Decor</Link>
+                  <Link
+  href="/orders"
+  className={cn(
+    "font-sans text-sm font-medium transition-colors hover:text-primary",
+    location === "/orders"
+      ? "text-primary"
+      : "text-[#2C2416]"
+  )}
+>
+  My Bookings
+</Link>
                 </div>
               )}
             </div>
             <Link href="/furniture" className={cn("font-sans text-sm font-medium transition-colors hover:text-primary", location === "/furniture" ? "text-primary" : "text-[#2C2416]")}>Furniture</Link>
             <Link href="/decor" className={cn("font-sans text-sm font-medium transition-colors hover:text-primary", location === "/decor" ? "text-primary" : "text-[#2C2416]")}>Decor</Link>
+            <Link
+  href="/orders"
+  className={cn(
+    "font-sans text-sm font-medium transition-colors hover:text-primary",
+    location === "/orders"
+      ? "text-primary"
+      : "text-[#2C2416]"
+  )}
+>
+  My Bookings
+</Link>
           </nav>
 
           {/* Icons */}
@@ -100,7 +122,7 @@ export default function Navbar() {
                         <p className="text-xs font-sans text-[#6B5A3E]">Signed in as</p>
                         <p className="text-sm font-sans font-medium text-[#2C2416] truncate">{currentUser?.email}</p>
                       </div>
-                      <Link href="/orders" className="block px-4 py-2 text-sm font-sans text-[#2C2416] hover:bg-[#DDE6D0] transition-colors" onClick={() => setUserMenuOpen(false)}>My Orders</Link>
+                      <Link href="/orders" className="block px-4 py-2 text-sm font-sans text-[#2C2416] hover:bg-[#DDE6D0] transition-colors" onClick={() => setUserMenuOpen(false)}>My Bookings</Link>
                       {currentUser?.role === "admin" && (
                         <Link href="/admin" className="block px-4 py-2 text-sm font-sans text-[#2C2416] hover:bg-[#DDE6D0] transition-colors" onClick={() => setUserMenuOpen(false)}>Admin Panel</Link>
                       )}
@@ -141,9 +163,20 @@ export default function Navbar() {
             <Link href="/" className="block px-3 py-2 rounded-lg font-sans text-sm text-[#2C2416] hover:bg-[#DDE6D0]" onClick={() => setMobileOpen(false)}>Home</Link>
             <Link href="/furniture" className="block px-3 py-2 rounded-lg font-sans text-sm text-[#2C2416] hover:bg-[#DDE6D0]" onClick={() => setMobileOpen(false)}>Furniture</Link>
             <Link href="/decor" className="block px-3 py-2 rounded-lg font-sans text-sm text-[#2C2416] hover:bg-[#DDE6D0]" onClick={() => setMobileOpen(false)}>Decor</Link>
+            <Link
+  href="/orders"
+  className={cn(
+    "font-sans text-sm font-medium transition-colors hover:text-primary",
+    location === "/orders"
+      ? "text-primary"
+      : "text-[#2C2416]"
+  )}
+>
+  My Bookings
+</Link>
             {loggedIn ? (
               <>
-                <Link href="/orders" className="block px-3 py-2 rounded-lg font-sans text-sm text-[#2C2416] hover:bg-[#DDE6D0]" onClick={() => setMobileOpen(false)}>My Orders</Link>
+                <Link href="/orders" className="block px-3 py-2 rounded-lg font-sans text-sm text-[#2C2416] hover:bg-[#DDE6D0]" onClick={() => setMobileOpen(false)}>My Bookings</Link>
                 <button onClick={() => { handleLogout(); setMobileOpen(false); }} className="block w-full text-left px-3 py-2 rounded-lg font-sans text-sm text-red-600 hover:bg-red-50">Logout</button>
               </>
             ) : (

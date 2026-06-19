@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { ArrowRight, Hand, Shield, Clock, Leaf, CreditCard, Star, Truck } from "lucide-react";
 import { useGetProductCategories } from "@workspace/api-client-react";
-
+import { Users, MapPin, HandHeart, Award } from "lucide-react";
 const HERO_BG = "/hero-room.png";
 
 const whyUs = [
@@ -84,7 +84,7 @@ export default function HomePage() {
       {/* ── SECTION 1 · HERO ── */}
       <section
         className="relative overflow-hidden flex"
-        style={{ height: "84vh", minHeight: "560px" }}
+        style={{ height: "88.5vh", minHeight: "560px" }}
       >
         {/* LEFT PANEL — 40% warm ivory cream, matches room wall tone exactly */}
         <div
@@ -179,58 +179,111 @@ export default function HomePage() {
         </div>
 
       </section>
+     <section className="bg-gradient-to-b from-[#DDE6D0] via-[#E5EBD9] to-[#F5F0E8] py-6">
+  <div className="max-w-7xl mx-auto px-6 lg:px-16">
 
-      {/* ── FLOATING TRUST BAR — sibling to hero, overlaps its bottom edge ── */}
-      <div
-        className="relative z-20 px-4 sm:px-8 lg:px-10"
-        style={{ marginTop: "-44px", backgroundColor: "transparent" }}
-      >
-        <div className="max-w-5xl mx-auto">
-          <div
-            className="grid grid-cols-2 lg:grid-cols-4 rounded-2xl overflow-hidden"
-            style={{
-              backgroundColor: "rgba(250,250,247,0.98)",
-              backdropFilter: "blur(12px)",
-              WebkitBackdropFilter: "blur(12px)",
-              boxShadow: "0 8px 32px rgba(44,36,22,0.10), 0 2px 8px rgba(44,36,22,0.06), inset 0 0 0 1px rgba(255,255,255,0.7)",
-            }}
-          >
-            {[
-              { Icon: Star,   title: "4.9 Rating",              sub: "Trusted by 5000+ happy customers" },
-              { Icon: Truck,  title: "Free Shipping",           sub: "Free delivery on all orders above ₹5,000" },
-              { Icon: Leaf,   title: "Sustainable Materials",   sub: "Responsibly sourced wood and fabrics" },
-              { Icon: Shield, title: "Premium Craftsmanship",   sub: "Built to last for generations with care and precision" },
-            ].map(({ Icon, title, sub }, i) => (
-              <div
-                key={title}
-                className="flex items-start gap-3.5 px-5 py-5"
-                style={{
-                  borderRight: i < 3 ? "1px solid rgba(44,36,22,0.07)" : undefined,
-                  borderBottom: i < 2 ? "1px solid rgba(44,36,22,0.07)" : undefined,
-                }}
-              >
-                <div
-                  className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
-                  style={{ backgroundColor: "rgba(237,233,223,0.8)" }}
-                >
-                  <Icon size={15} className="text-[#8B6914]" />
-                </div>
-                <div>
-                  <p className="font-serif text-[13px] font-semibold text-[#2C2416] mb-0.5">{title}</p>
-                  <p className="font-sans text-[11px] leading-relaxed" style={{ color: "#7A6A52" }}>{sub}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+    <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-[#8B6914]/20 mt-3">
+
+      {/* Customers */}
+      <div className="text-center px-6">
+        <Users
+          className="mx-auto mb-2 text-[#8B6914]"
+          size={26}
+        />
+
+        <h3 className="font-serif text-3xl font-bold text-[#2C2416]">
+          5000+
+        </h3>
+
+        <p className="text-sm text-[#6B5A3E]">
+          Happy Customers
+        </p>
+
+        <p className="text-xs text-[#8B6914] mt-2 font-medium">
+          ★ 4.9 Customer Rating
+        </p>
       </div>
 
+      {/* Cities */}
+      <div className="text-center px-6">
+        <MapPin
+          className="mx-auto mb-2 text-[#8B6914]"
+          size={26}
+        />
+
+        <h3 className="font-serif text-3xl font-bold text-[#2C2416]">
+          50+
+        </h3>
+
+        <p className="text-sm text-[#6B5A3E]">
+          Cities Delivered
+        </p>
+
+        <p className="text-xs text-[#8B6914] mt-2 font-medium">
+          Free Delivery Above ₹5,000
+        </p>
+      </div>
+
+      {/* Artisans */}
+      <div className="text-center px-6">
+        <HandHeart
+          className="mx-auto mb-2 text-[#8B6914]"
+          size={26}
+        />
+
+        <h3 className="font-serif text-3xl font-bold text-[#2C2416]">
+          100+
+        </h3>
+
+        <p className="text-sm text-[#6B5A3E]">
+          Skilled Artisans
+        </p>
+
+        <p className="text-xs text-[#8B6914] mt-2 font-medium">
+          Sustainably Crafted
+        </p>
+      </div>
+
+      {/* Experience */}
+      <div className="text-center px-6">
+        <Award
+          className="mx-auto mb-2 text-[#8B6914]"
+          size={26}
+        />
+
+        <h3 className="font-serif text-3xl font-bold text-[#2C2416]">
+          10+ Years
+        </h3>
+
+        <p className="text-sm text-[#6B5A3E]">
+          Timeless Craftsmanship
+        </p>
+
+        <p className="text-xs text-[#8B6914] mt-2 font-medium">
+          Premium Quality Guaranteed
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<div className="flex items-center justify-center py-10">
+  <div className="w-64 h-px bg-[#B08A3C]/35"></div>
+
+  <span className="px-6 text-[11px] tracking-[0.45em] uppercase text-[#8B6914]">
+    Crafted Aura
+  </span>
+
+  <div className="w-64 h-px bg-[#B08A3C]/35"></div>
+</div>
+
       {/* ── SECTION 2 · WHY CHOOSE US ── */}
-      <section className="bg-[#F5F0E8] py-36 lg:py-40">
+      <section className="bg-[#F5F0E8] py-16 lg:py-18">
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
 
           {/* Heading */}
-          <div className="max-w-2xl mb-20">
+        <div className="max-w-3xl mb-16">
             <p className="font-sans text-[10px] font-semibold tracking-[0.38em] uppercase text-[#8B6914] mb-4">
               Our Promise
             </p>
@@ -246,7 +299,7 @@ export default function HomePage() {
           </div>
 
           {/* Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-px bg-[#DDE6D0]/60 rounded-2xl overflow-hidden border border-[#DDE6D0]">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 bg-[#DDE6D0]/60 rounded-2xl overflow-hidden border border-[#DDE6D0]">
             {whyUs.map((item, i) => (
               <div
                 key={i}

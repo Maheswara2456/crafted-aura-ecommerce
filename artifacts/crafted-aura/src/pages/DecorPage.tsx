@@ -19,7 +19,8 @@ export default function DecorPage() {
 
   const queryParams: any = { category: "decor", sort, page, limit: 12 };
   if (search) queryParams.search = search;
-  if (subcat !== "All Decor") queryParams.subcategory = subcat.toLowerCase().replace(" ", "_");
+  if (subcat !== "All Decor")
+  queryParams.subcategory = subcat.toLowerCase().replace(/\s+/g, "-");
 
   const { data, isLoading } = useListProducts(queryParams, { query: { keepPreviousData: true } as any });
   const products = data?.products ?? [];
@@ -31,19 +32,19 @@ export default function DecorPage() {
   return (
     <div className="min-h-screen bg-[#DDE6D0]">
       <div className="bg-[#F5F0E8] border-b border-[#DDE6D0]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
           <div className="flex items-center gap-2 text-xs font-sans text-[#6B5A3E] mb-3">
             <a href="/" className="hover:text-primary">Home</a>
             <ChevronRight size={12} />
             <span className="text-[#2C2416]">Decor</span>
           </div>
-          <h1 className="font-serif text-4xl font-bold text-[#2C2416]">Decor Collection</h1>
+          <h1 className="font-serif text-3xl lg:text-4xl font-bold text-[#2C2416]">Decor Collection</h1>
           <p className="font-sans text-sm text-[#6B5A3E] mt-2">Handcrafted décor to add charm and elegance to your spaces</p>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex flex-col lg:flex-row gap-8">
+     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+        <div className="flex flex-col lg:flex-row gap-6">
           <aside className="lg:w-56 flex-shrink-0">
             <div className="bg-[#F5F0E8] rounded-2xl p-5 shadow-sm sticky top-24">
               <h3 className="font-sans text-sm font-semibold text-[#2C2416] mb-4 flex items-center gap-2">

@@ -9,7 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 
 export default function ProductDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const productId = parseInt(id ?? "0");
+  const productId = Number(id);
   const [, navigate] = useLocation();
   const queryClient = useQueryClient();
   const { toast } = useToast();
@@ -36,29 +36,66 @@ export default function ProductDetailPage() {
   }
 
   function handleBuyNow() {
-    if (!isLoggedIn()) { navigate("/login"); return; }
-    addToCart.mutate({ data: { productId, quantity } }, {
-      onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: getGetCartQueryKey() });
-        navigate("/cart");
-      },
-    });
+  if (!isLoggedIn()) {
+    navigate("/login");
+    return;
   }
 
-  function handleSubmitReview(e: React.FormEvent) {
-    e.preventDefault();
-    if (!isLoggedIn()) { navigate("/login"); return; }
-    createReview.mutate({ params: { id: productId }, data: { rating: reviewRating, comment: reviewComment } }, {
+  navigate(
+    `/checkout?productId=${productId}&quantity=${quantity}`
+  );
+}
+
+ function handleSubmitReview(e: React.FormEvent) {
+  e.preventDefault();
+
+  if (!isLoggedIn()) {
+    navigate("/login");
+    return;
+  }
+console.log("productId =", productId);
+console.log("rating =", reviewRating);
+console.log("comment =", reviewComment);
+  createReview.mutate(
+    {
+      id: productId,
+      data: {
+        rating: reviewRating,
+        comment: reviewComment,
+      },
+    },
+    {
       onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: getGetProductReviewsQueryKey(productId) });
-        queryClient.invalidateQueries({ queryKey: getGetProductQueryKey(productId) });
+        queryClient.invalidateQueries({
+          queryKey: getGetProductReviewsQueryKey(productId),
+        });
+
+        queryClient.invalidateQueries({
+          queryKey: getGetProductQueryKey(productId),
+        });
+
         setReviewComment("");
         setReviewRating(5);
-        toast({ title: "Review posted", description: "Thank you for your feedback!" });
-      },
-    });
-  }
 
+        toast({
+          title: "Review posted",
+          description: "Thank you for your feedback!",
+        });
+      },
+
+      onError: (error: any) => {
+  console.error("Review Error:", error);
+
+  toast({
+    title: "Review failed",
+    description:
+      error?.message ||
+      "Could not post review",
+  });
+},
+    }
+  );
+}
   if (isLoading) {
     return (
       <div className="min-h-screen bg-[#DDE6D0] animate-pulse">
